@@ -79,6 +79,9 @@ jobs:
       - name: Run unit tests
         run: ./gradlew test --no-daemon
 
+      - name: Configure docker-java API version
+        run: echo "api.version=1.44" > ~/.docker-java.properties
+
       - name: Run integration tests
         run: ./gradlew integrationTest --no-daemon
 
