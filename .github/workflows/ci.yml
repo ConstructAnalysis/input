@@ -76,8 +76,11 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Run tests
+      - name: Run unit tests
         run: ./gradlew test --no-daemon
+
+      - name: Run integration tests
+        run: ./gradlew integrationTest --no-daemon
 
   deploy_to_staging:
     name: Deploy to Staging
